@@ -8,8 +8,8 @@ const calm=()=>quiet.matches||limited;
 let tick=0;
 // Animate a decorative copy so the original button stays in its normal layout.
 const catButton=$('#mimi'),dock=$('.logo img'),catIcon=catButton.querySelector('img');
-const travelCat=new Image();
-travelCat.className='flight';travelCat.alt='';travelCat.src=catIcon.src;
+const travelCat=document.createElement('button');
+travelCat.className='flight';travelCat.setAttribute('aria-label','Tanya Mimi');travelCat.setAttribute('aria-controls','guide');travelCat.setAttribute('aria-expanded','false');travelCat.append(catIcon.cloneNode());
 travelCat.hidden=true;document.body.append(travelCat);
 const stamp=$('.welcome');
 // The animation never captures input. Dismiss early on navigation.
@@ -23,7 +23,7 @@ function fly(){
  root.classList.toggle('away',scrollY>hero.offsetHeight);
  root.classList.toggle('flying',t>0);
  root.classList.toggle('docked',t===1);
- travelCat.hidden=t===0;
+ travelCat.hidden=t===0;travelCat.tabIndex=t===1?0:-1;
  if(!t)return;
  const spot=dock.getBoundingClientRect(),size=catButton.offsetWidth;
  const endX=spot.left+spot.width/2,endY=spot.top+spot.height/2;

@@ -2,7 +2,9 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Iqlima Fasha Rizqia | HR & Data Operations</title>
 <meta name="description" content="Portofolio Iqlima Fasha Rizqia, lulusan Sistem Informasi di Depok. Yuk, kenalan lewat portofolio Iqlima Fasha Rizqia.">
-<link rel="stylesheet" href="style.css"><link rel="icon" href="heart.svg"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="album.css"><script defer src="motion.js"></script></head>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="heart.svg"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="album.css"><script defer src="motion.js"></script><link rel="stylesheet" href="world.css">
+<script>try{if(localStorage.getItem('qia-night')==='1')document.documentElement.dataset.night='true'}catch{}</script>
+<script defer src="lenis.js"></script><script defer src="world.js"></script></head>
 <body>
 <div class="welcome" aria-hidden="true">
  <svg viewBox="0 0 200 170" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -20,8 +22,20 @@ if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
 <header><div class="wrap bar">
 <a href="#beranda" class="logo"><img src="bow.svg" alt="">Qia<span>.</span></a>
 <nav id="nav"><a href="#beranda" class="active"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9H15v-6H9v6H3Z"/></svg>Beranda</a><a href="#proyek"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h8l2 3h10v12H2Z M3 12h18"/></svg>Proyek</a><a href="#pengalaman"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8V4h8v4 M2 8h20v13H2Z M2 12q10 6 20 0 M12 12v4"/></svg>Pengalaman</a><a href="#bisnis"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 7h14l2 14H3Z M9 10V6a3 3 0 0 1 6 0v4"/></svg>Bisnis</a><a href="#organisasi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20C-9 7 9 0 12 8c3-8 21-1 0 12Z"/></svg>Organisasi</a><a href="#tentang"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a4 4 0 1 0 .01 0 M4 21v-2a8 6 0 0 1 16 0v2Z"/></svg>Tentang</a></nav>
+<div class="tools">
+<button id="night" class="round" aria-label="Mode malam" aria-pressed="false" title="Mode malam">
+<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#ffd36c"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15A10 10 0 0 1 9 3q-4 14 12 12Z" fill="#ffde92"/><path d="M17 2v6m-3-3h6"/></svg></button>
+<button id="sound" class="round" aria-controls="mixer" aria-expanded="false" aria-label="Musik dan efek suara" title="Musik dan efek suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.6" fill="#ffb8b0"/><ellipse cx="17" cy="16" rx="3" ry="2.6" fill="#ffb8b0"/></svg></button>
+</div>
+<div id="mixer" class="popover" hidden>
+<button id="music" aria-pressed="false">Musik <span>Putar</span></button>
+<label>Volume <input type="range" min="0" max="100" value="32" id="volume"></label>
+<button id="effects" aria-pressed="false">Efek suara <span>Mati</span></button><small role="status"></small>
+</div>
 <a class="contact" href="#kontak"><svg width="19" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Kontak</a>
-<button aria-expanded="false" aria-controls="nav" aria-label="Menu navigasi" id="menu"><i></i><i></i></button><div class="track" aria-hidden="true"><div class="reading"></div></div></div></header>
+<button aria-expanded="false" aria-controls="nav" aria-label="Menu navigasi" id="menu"><i></i><i></i></button><div class="track" aria-hidden="true"><div class="reading"></div></div></div><div class="popover" id="guide" hidden><button aria-label="Tutup panduan">×</button><b>Hai, aku Mimi!</b><p></p><a href="#proyek"></a></div></header>
+<div class="passage" aria-hidden="true"><img src="bow.svg" alt=""></div>
 <main>
 <section id="beranda">
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap hero">
@@ -37,7 +51,8 @@ if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
 </div></section>
 <section id="proyek" class="wrap block">
 <h2>Album <em>proyekku</em></h2>
-<div class="grid">
+<div class="album-tools" hidden><button class="round" aria-label="Proyek sebelumnya">←</button><span aria-live="polite"></span><button class="round" aria-label="Proyek berikutnya">→</button></div>
+<div class="grid" role="region" aria-label="Kartu proyek" tabindex="0" data-lenis-prevent-horizontal>
 <article><button class="pic" aria-label="Perbesar ilustrasi Peta kedai kopi Depok" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8M10 6v8"/></svg></button><small>Riset skripsi · Geospasial</small><h3>Peta kedai kopi Depok</h3><p>Kalau mau buka kedai kopi di Depok, enaknya di mana, ya? Ini yang aku bahas di skripsiku.</p>
 <details><summary><span class="read">Selengkapnya</span><span class="close">Tutup</span></summary><p>Aku mengumpulkan data lebih dari 400 kedai kopi di Depok. Lokasinya aku kelompokkan pakai <em>Mixed-Source Weighted K-Means</em>, lalu aku tampilkan di peta interaktif.</p><p><a class="plain" href="#publikasi">Lihat publikasi ilmiah</a></p></details></article>
 <article><button class="pic" aria-label="Perbesar ilustrasi Netflix Predictor" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8M10 6v8"/></svg></button><small>Analisis data · KNIME</small><h3>Netflix Predictor</h3><p>Di proyek ini, aku belajar memprediksi kategori usia penonton dari data film dan serial Netflix.</p>
@@ -45,7 +60,7 @@ if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
 <article><button class="pic" aria-label="Perbesar ilustrasi E-Room" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8M10 6v8"/></svg></button><small>Desain antarmuka · Web</small><h3>E-Room</h3><p>E-Room itu aplikasi untuk pinjam ruangan yang aku buat bareng teman-teman di NF Academy.</p>
 <details><summary><span class="read">Selengkapnya</span><span class="close">Tutup</span></summary><p>Bagianku merancang tampilan dan membantu membuat antarmukanya. Kami pakai Laravel, MySQL, Git, dan GitHub.</p></details></article>
 </div></section>
-<dialog id="album" aria-labelledby="caption">
+<dialog data-lenis-prevent id="album" aria-labelledby="caption">
 <button type="button" class="exit" aria-label="Tutup album" autofocus>×</button>
 <div class="print" role="img"></div><div class="paging"><button aria-label="Sebelumnya">←</button><div aria-live="polite"><h3 id="caption"></h3><small></small></div><button aria-label="Berikutnya">→</button></div>
 </dialog>
@@ -55,7 +70,12 @@ if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
 <p><em>Journal of Soft Computing Exploration</em> · Diterima tanpa revisi, menunggu terbit (<i lang="en">in press</i>).</p>
 <p>Ini artikel dari skripsiku tentang lokasi kedai kopi di Depok. Di sini aku bahas cara mengolah data dari beberapa sumber dan membandingkan lokasi lewat peta interaktif.</p>
 </section>
-<section id="pengalaman"><div class="wrap block split"><h2>Cerita <br><em>kerjaku</em></h2><div class="journal">
+<section id="pengalaman">
+<div class="totals wrap">
+ <div><strong>400+</strong>kedai kopi yang aku petakan</div>
+ <div><strong>900+</strong>rumah tangga yang aku wawancarai</div>
+ <div><strong>5</strong>sekolah tempat aku ngajar robotik</div>
+</div><div class="wrap block split"><h2>Cerita <br><em>kerjaku</em></h2><div class="journal">
 <article><small>Manajemen usaha</small><h3>Manajer</h3><b>CV Mars Electronics</b><p>Aku ikut mengelola usaha servis elektronik di Depok. <a class="plain" href="#bisnis">Tentang Mars Electronics</a></p></article>
 <article><small>Juni – September 2026</small><h3>Petugas Lapangan Sensus Ekonomi</h3><b>BPS Kota Depok</b><p>Waktu sensus, aku mewawancarai lebih dari 900 rumah tangga dan mengecek data lebih dari 200 usaha. Aku pakai FASIH untuk mencatat dan memeriksa datanya.</p></article>
 <article><small>Agustus 2024 – Januari 2026</small><h3>Trainer Robotik</h3><b>Bionix</b><p>Setiap minggu aku mengajar robotik dan dasar pemrograman di lima sekolah. Aku juga mencatat perkembangan anak-anak di kelas.</p></article>
@@ -128,4 +148,4 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches && !location.hash){
  step=1
  timer=setTimeout(()=>reply.textContent='',4400)
 }
-</script></body></html>
+</script><audio id="song" preload="none" loop src="qia.mp3"></audio><audio id="chime" preload="none" src="pop.mp3"></audio></body></html>
