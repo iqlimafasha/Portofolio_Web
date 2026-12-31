@@ -1,0 +1,22 @@
+# Iqlima Fasha Rizqia (Qia)
+
+> Iqlima Fasha Rizqia, biasa dipanggil Qia, adalah lulusan Sistem Informasi STT Terpadu Nurul Fikri yang tertarik pada HR dan Data Operations. Qia mengelola CV Mars Electronics sebagai manajer dan memiliki DearQia Store.
+
+## Portofolio
+
+- [Profil dan pendidikan](https://iqlimafasha.my.id/#tentang). Sarjana Sistem Informasi, STT Terpadu Nurul Fikri (STT-NF), Depok.
+- [Pengalaman kerja](https://iqlimafasha.my.id/#pengalaman). Petugas lapangan Sensus Ekonomi di BPS Kota Depok pada Juni hingga September 2026. Sebelumnya, Qia mengajar robotik di lima sekolah bersama Bionix.
+- [Proyek](https://iqlimafasha.my.id/#proyek). Peta kedai kopi Depok, Netflix Predictor dengan KNIME, dan E-Room bersama tim NF Academy.
+- [Riset](https://iqlimafasha.my.id/#publikasi). Coffee Shop Location Clustering Using Mixed-Source Weighted K-Means: A Case Study of Depok City, Indonesia. Portofolio menyebut artikel ini diterima di Journal of Soft Computing Exploration dan menunggu terbit.
+- [Usaha](https://iqlimafasha.my.id/#bisnis). Manajer CV Mars Electronics dan pemilik DearQia Store.
+- [Organisasi](https://iqlimafasha.my.id/#organisasi). Ketua Forum Perempuan STT-NF periode 2025–2026, kegiatan PPI Dunia dan BEM STT-NF.
+- [Keahlian](https://iqlimafasha.my.id/#keahlian). Analisis data, administrasi, komunikasi, desain antarmuka, dan pengembangan web.
+- [Pelatihan dan sertifikasi](https://iqlimafasha.my.id/#sertifikasi). NF Academy, KNIME, dan pelatihan lainnya.
+
+## Rujukan
+
+- [Portofolio utama](https://iqlimafasha.my.id/)
+- [Data profil dalam JSON-LD](https://iqlimafasha.my.id/profile.json)
+- [LinkedIn](https://www.linkedin.com/in/iqlima-fasha-rizqia/)
+- [Instagram](https://www.instagram.com/iqlimafsha/)
+- [GitHub](https://github.com/iqlimafasha)

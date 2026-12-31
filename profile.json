@@ -1,0 +1,230 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://iqlimafasha.my.id/#profil",
+      "url": "https://iqlimafasha.my.id/",
+      "name": "Iqlima Fasha Rizqia (Qia) | Portofolio HR & Data Operations",
+      "description": "Kenalan dengan Iqlima Fasha Rizqia (Qia), lulusan Sistem Informasi STT Terpadu Nurul Fikri. Lihat riset kedai kopi di Depok, pengalaman di BPS, dan usaha Qia.",
+      "inLanguage": "id-ID",
+      "mainEntity": {
+        "@id": "https://iqlimafasha.my.id/#qia"
+      },
+      "isPartOf": {
+        "@id": "https://iqlimafasha.my.id/#website"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://iqlimafasha.my.id/#foto"
+      },
+      "hasPart": [
+        {
+          "@id": "https://iqlimafasha.my.id/#proyek"
+        },
+        {
+          "@id": "https://iqlimafasha.my.id/#publikasi"
+        },
+        {
+          "@id": "https://iqlimafasha.my.id/#pengalaman"
+        },
+        {
+          "@id": "https://iqlimafasha.my.id/#bisnis"
+        },
+        {
+          "@id": "https://iqlimafasha.my.id/#organisasi"
+        },
+        {
+          "@id": "https://iqlimafasha.my.id/#tentang"
+        },
+        {
+          "@id": "https://iqlimafasha.my.id/#keahlian"
+        },
+        {
+          "@id": "https://iqlimafasha.my.id/#sertifikasi"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://iqlimafasha.my.id/#qia",
+      "name": "Iqlima Fasha Rizqia",
+      "alternateName": "Qia",
+      "url": "https://iqlimafasha.my.id/",
+      "image": "https://iqlimafasha.my.id/qia.webp",
+      "description": "Iqlima Fasha Rizqia, biasa dipanggil Qia, adalah lulusan Sistem Informasi STT Terpadu Nurul Fikri yang tertarik pada HR dan Data Operations. Qia mengelola CV Mars Electronics sebagai manajer dan memiliki DearQia Store.",
+      "sameAs": [
+        "https://www.linkedin.com/in/iqlima-fasha-rizqia/",
+        "https://www.instagram.com/iqlimafsha/",
+        "https://github.com/iqlimafasha"
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "STT Terpadu Nurul Fikri",
+        "alternateName": "STT-NF"
+      },
+      "knowsAbout": [
+        "Analisis data",
+        "Pengumpulan dan validasi data",
+        "Pemetaan geospasial",
+        "KNIME",
+        "Administrasi",
+        "Hubungan masyarakat",
+        "Robotik",
+        "Desain antarmuka"
+      ],
+      "jobTitle": "Manajer",
+      "worksFor": {
+        "@id": "https://iqlimafasha.my.id/#mars-electronics"
+      },
+      "affiliation": {
+        "@id": "https://iqlimafasha.my.id/#dearqia"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://iqlimafasha.my.id/#website",
+      "url": "https://iqlimafasha.my.id/",
+      "name": "Iqlima Fasha Rizqia",
+      "alternateName": "Portofolio Qia",
+      "inLanguage": "id-ID",
+      "about": {
+        "@id": "https://iqlimafasha.my.id/#qia"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://iqlimafasha.my.id/#foto",
+      "contentUrl": "https://iqlimafasha.my.id/qia.webp",
+      "width": 1086,
+      "height": 1448,
+      "caption": "Iqlima Fasha Rizqia (Qia)"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://iqlimafasha.my.id/#mars-electronics",
+      "name": "CV Mars Electronics",
+      "url": "https://marselectronics.co.id/",
+      "sameAs": [
+        "https://www.instagram.com/marselectronics.official/"
+      ],
+      "description": "Usaha servis elektronik di Cilodong, Depok."
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://iqlimafasha.my.id/#dearqia",
+      "name": "DearQia Store",
+      "url": "https://www.instagram.com/dearqia.store/",
+      "description": "Toko online milik Iqlima Fasha Rizqia."
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://iqlimafasha.my.id/#proyek",
+      "name": "Proyek Qia",
+      "url": "https://iqlimafasha.my.id/#proyek",
+      "about": [
+        {
+          "@type": "CreativeWork",
+          "name": "Peta kedai kopi Depok",
+          "description": "Pemetaan lebih dari 400 kedai kopi di Depok dengan Mixed-Source Weighted K-Means.",
+          "contributor": {
+            "@id": "https://iqlimafasha.my.id/#qia"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Netflix Predictor",
+          "description": "Prediksi kategori usia penonton dari data film dan serial Netflix dengan KNIME.",
+          "contributor": {
+            "@id": "https://iqlimafasha.my.id/#qia"
+          }
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "E-Room",
+          "description": "Desain antarmuka aplikasi peminjaman ruangan bersama tim NF Academy.",
+          "contributor": {
+            "@id": "https://iqlimafasha.my.id/#qia"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://iqlimafasha.my.id/#publikasi",
+      "name": "Publikasi ilmiah",
+      "url": "https://iqlimafasha.my.id/#publikasi",
+      "about": {
+        "@type": "ScholarlyArticle",
+        "headline": "Coffee Shop Location Clustering Using Mixed-Source Weighted K-Means: A Case Study of Depok City, Indonesia",
+        "author": {
+          "@id": "https://iqlimafasha.my.id/#qia"
+        },
+        "creativeWorkStatus": "Diterima, menunggu terbit",
+        "isPartOf": {
+          "@type": "Periodical",
+          "name": "Journal of Soft Computing Exploration"
+        }
+      }
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://iqlimafasha.my.id/#pengalaman",
+      "name": "Pengalaman kerja Qia",
+      "url": "https://iqlimafasha.my.id/#pengalaman",
+      "about": {
+        "@id": "https://iqlimafasha.my.id/#qia"
+      },
+      "description": "Petugas lapangan Sensus Ekonomi di BPS Kota Depok pada Juni hingga September 2026. Trainer robotik di Bionix pada Agustus 2024 hingga Januari 2026."
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://iqlimafasha.my.id/#bisnis",
+      "name": "CV Mars Electronics dan DearQia Store",
+      "url": "https://iqlimafasha.my.id/#bisnis",
+      "about": {
+        "@id": "https://iqlimafasha.my.id/#qia"
+      },
+      "description": "Qia adalah manajer CV Mars Electronics dan pemilik DearQia Store."
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://iqlimafasha.my.id/#organisasi",
+      "name": "Pengalaman organisasi Qia",
+      "url": "https://iqlimafasha.my.id/#organisasi",
+      "about": {
+        "@id": "https://iqlimafasha.my.id/#qia"
+      },
+      "description": "Ketua Forum Perempuan STT-NF periode 2025–2026, Staf Humas dan Sponsorship PPI Dunia pada Februari 2026, dan Staf Public Relations BEM STT-NF periode 2023–2024."
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://iqlimafasha.my.id/#tentang",
+      "name": "Profil dan pendidikan Qia",
+      "url": "https://iqlimafasha.my.id/#tentang",
+      "about": {
+        "@id": "https://iqlimafasha.my.id/#qia"
+      },
+      "description": "Sarjana Sistem Informasi dari STT Terpadu Nurul Fikri di Depok, 2022–2026."
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://iqlimafasha.my.id/#keahlian",
+      "name": "Keahlian Qia",
+      "url": "https://iqlimafasha.my.id/#keahlian",
+      "about": {
+        "@id": "https://iqlimafasha.my.id/#qia"
+      },
+      "description": "Pengumpulan dan analisis data, administrasi, komunikasi, kepemimpinan, desain antarmuka, pengembangan web, dan AI generatif."
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://iqlimafasha.my.id/#sertifikasi",
+      "name": "Sertifikasi dan pelatihan Qia",
+      "url": "https://iqlimafasha.my.id/#sertifikasi",
+      "about": {
+        "@id": "https://iqlimafasha.my.id/#qia"
+      },
+      "description": "Pelatihan Codeless Data Science dan Fullstack Web Developer di NF Academy serta sertifikasi Basic Proficiency in KNIME Analytics Platform."
+    }
+  ]
+}
