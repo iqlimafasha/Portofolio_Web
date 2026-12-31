@@ -42,3 +42,67 @@
  #charms{transition:opacity .24s}
 }
 @keyframes rise{from{transform:perspective(150px) translateY(-5px) rotateY(-21deg) rotateZ(-7deg)}to{transform:perspective(150px) translateY(6px) rotateY(27deg) rotateZ(8deg)}}
+
+/* Qia's heart stamp, paper clouds and travel companion */
+.welcome,.flight,.sky{display:none}
+.track{position:absolute;bottom:0;inset-inline:23px;height:4px;overflow:hidden;border-radius:20px;pointer-events:none}
+.track .reading{position:static;width:100%}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.rest){--spring:cubic-bezier(.25,1.55,.5,1);--sweep:cubic-bezier(.2,.78,.2,1)}
+ .opening{--wait:.72s}
+ .opening .welcome{
+   display:grid;place-items:center;position:fixed;inset:0;z-index:100;pointer-events:none;
+   background:radial-gradient(#eecf9c70 1px,transparent 1.5px) center/20px 20px,var(--cream);
+   animation:uncover .52s .64s var(--sweep) both;
+ }
+ .welcome>*{grid-area:1/1}
+ .welcome svg{width:184px;filter:drop-shadow(0 4px var(--ink))}
+ .valentine{stroke:var(--ink);stroke-width:5;stroke-dasharray:1;fill:#ffc8b8;animation:ink .53s ease-out both}
+ .welcome span{font:3.2rem/1 L,sans-serif;rotate:-7deg;color:white;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;text-shadow:0 3px var(--ink);animation:pop .32s .21s both}
+ .welcome img{width:75px;translate:58px -53px;rotate:18deg;animation:pop .35s .32s both}
+ html:not(.rest) .hero h1{animation:none}
+ .word{display:inline-block;vertical-align:top;clip-path:inset(-.1em -.095em -.16em -.1em)}
+ .word>span{display:inline-block;animation:writeWord .66s var(--wait,0s) var(--sweep) backwards}
+ .word:nth-child(2)>span{animation-delay:calc(var(--wait,0s) + .08s)}
+ .word:nth-child(4)>span{animation-delay:calc(var(--wait,0s) + .16s)}
+ .opening .bar.wrap,.opening .frame{animation-delay:var(--wait)}
+ .opening .hero .hello{animation-delay:.99s}
+ .opening .intro p{animation-delay:1.07s}
+ .opening .intro .actions{animation-delay:1.14s}
+ .opening .intro h1 img,.opening .bow,.opening .hero .hello:after{animation-delay:1.19s}
+ .opening #mimi{animation:dropMimi .85s 1s var(--sweep) backwards}
+ .opening:not(.greeted) #reply:not(:empty){animation-delay:1.61s}
+ .opening .sign{animation:arrive .44s 1.42s backwards}
+ .sky{display:block;position:absolute;inset:0;overflow:hidden;z-index:-2;pointer-events:none}
+ .sky i{position:absolute;width:174px;height:40px;border-radius:80px;background:#fff;opacity:.8;animation:cloud 58s ease-in-out infinite alternate}
+ .sky i:before,.sky i:after{content:'';position:absolute;background:inherit;border-radius:50%;width:86px;height:86px;bottom:0;left:36px}
+ .sky i:after{width:58px;height:58px;left:100px}
+ .sky i:first-child{left:-65px;top:26%;animation-delay:-22s}
+ .sky i:nth-child(2){top:39%;right:-80px;scale:.88;animation-direction:alternate-reverse}
+ .sky i:last-child{bottom:8%;left:31%;scale:.68;animation-delay:-38s}
+ .away .sky i,.away .hero .confetti img{animation-play-state:paused!important}
+ .flight{position:fixed;display:block;left:0;top:0;z-index:11;pointer-events:none;transform-origin:0 0}
+ .flying #mimi,.flying #reply,.docked .logo img{visibility:hidden}
+ .flying:not(.docked) .logo img{opacity:var(--bow-opacity,1)}
+ .flying:has(.logo:hover) .flight{filter:drop-shadow(0 2px 0 #e6c08a)}
+ html:not(.rest) .actions a,html:not(.rest) .socials a,html:not(.rest) .contact,html:not(.rest) .filters button,html:not(.rest) .ventures a{
+   transition:translate .32s var(--spring),scale .3s var(--spring),transform .18s,box-shadow .16s;
+ }
+ .petal{position:fixed;pointer-events:none;z-index:22;width:18px;aspect-ratio:1;object-fit:contain}
+ html:not(.rest) #album[open]{animation:pageIn .36s var(--sweep)}
+ .grid article,.ventures article{transition:transform .35s var(--sweep),translate .32s var(--spring),box-shadow .25s}
+ @media (hover:hover) and (pointer:fine){
+  html:not(.rest) :is(.actions a,.socials a,.contact,.filters button,.ventures a):hover{scale:1.035}
+  html:not(.rest) :is(.grid,.ventures) article:hover{translate:0 -5px}
+ }
+ html:not(.rest) :is(.actions a,.socials a,.contact,.filters button,.ventures a):active{scale:.96}
+}
+@keyframes ink{0%{stroke-dashoffset:1;fill:transparent}65%{fill:transparent}100%{stroke-dashoffset:0;fill:#ffc8b8}}
+@keyframes uncover{0%{clip-path:circle(77vmax at 50% 50%)}95%{opacity:1}100%{clip-path:circle(0 at 50% 50%);opacity:0;visibility:hidden}}
+@keyframes writeWord{from{transform:translateY(126%) rotate(5deg)}}
+@keyframes dropMimi{0%{opacity:0;transform:translateY(-65%) rotate(-15deg) scale(.6)}52%{opacity:1;transform:translateY(4%) scale(1.04,.92)}75%{transform:translateY(-6%) rotate(5deg)}}
+@keyframes cloud{to{translate:86px -22px}}
+@keyframes pageIn{from{opacity:0;transform:perspective(800px) rotateX(-14deg) scale(.92)}}
+@media(max-width:740px){.sky i{scale:.62}.sky i:last-child{left:-22%;bottom:11%}.sky i:nth-child(2){top:52%}}
+.flight{width:120px;height:120px}
+.flight[hidden]{display:none}

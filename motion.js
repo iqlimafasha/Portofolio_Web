@@ -6,8 +6,47 @@ const quiet=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hov
 const limited=navigator.connection?.saveData || navigator.deviceMemory<3;
 const calm=()=>quiet.matches||limited;
 let tick=0;
+// Animate a decorative copy so the original button stays in its normal layout.
+const catButton=$('#mimi'),dock=$('.logo img'),catIcon=catButton.querySelector('img');
+const travelCat=new Image();
+travelCat.className='flight';travelCat.alt='';travelCat.src=catIcon.src;
+travelCat.hidden=true;document.body.append(travelCat);
+const stamp=$('.welcome');
+// The animation never captures input. Dismiss early on navigation.
+function dismissStamp(){stamp.remove()}
+stamp.addEventListener('animationend',e=>{if(e.target===stamp)dismissStamp()});
+addEventListener('keydown',dismissStamp,{once:true});
+addEventListener('pointerdown',dismissStamp,{once:true});
+function fly(){
+ const duration=hero.offsetHeight*.56;
+ const t=calm()?0:Math.min(1,Math.max(0,(scrollY-hero.offsetHeight*.11)/duration));
+ root.classList.toggle('away',scrollY>hero.offsetHeight);
+ root.classList.toggle('flying',t>0);
+ root.classList.toggle('docked',t===1);
+ travelCat.hidden=t===0;
+ if(!t)return;
+ const spot=dock.getBoundingClientRect(),size=catButton.offsetWidth;
+ const endX=spot.left+spot.width/2,endY=spot.top+spot.height/2;
+ const from=t===1?spot:catButton.getBoundingClientRect();
+ const blend=t*(2-t),k=(1-t)**3;
+ const width=spot.width*1.07+(size-spot.width*1.07)*k;
+ const arc=Math.sin(Math.PI*t);
+ const x=innerWidth<=740
+   ? Math.max(width/2+3,(from.left+from.width/2)*(1-blend)+endX*blend-arc*66)
+   : (from.left+from.width/2)*(1-blend)+endX*blend;
+ const y=(from.top+from.height/2)*(1-blend)+endY*blend+(innerWidth<=740?60:-52)*arc;
+ const spin=-14*Math.sin(Math.PI*t*2);
+ travelCat.style.transform='translate3d('+(x-width/2)+'px,'+(y-width/2)+'px,0) scale('+(width/120)+') rotate('+spin+'deg)';
+ root.style.setProperty('--bow-opacity',Math.max(0,1-(t-.5)*2));
+}
+document.fonts?.ready.then(request);
+addEventListener('load',request);
+addEventListener('pageshow',request);
+
 function update(){
  tick=0;
+ if(scrollY>10&&stamp.isConnected)dismissStamp();
+ fly();
  const total=Math.max(1,root.scrollHeight-innerHeight);
  bar.style.transform='scaleX('+Math.max(0,Math.min(1,scrollY/total))+')';
  if(!calm()&&scrollY<hero.offsetHeight+150){
@@ -53,8 +92,12 @@ if(window.IntersectionObserver){
    if(entry.boundingClientRect.top<80||el.contains(document.activeElement))continue;
    const parent=el.parentElement;
    const n=group.get(parent)||0;group.set(parent,n+1);
-   animate(el,[{opacity:.12,translate:'0 22px'},{opacity:1,translate:'0 0'}],
-    {duration:480,delay:Math.min(2,n)*75,easing:'cubic-bezier(.18,.72,.2,1)',fill:'backwards'});
+   const card=el.matches('.grid article,.ventures article,.journal article,.paper');
+   const frame=card?
+    [{clipPath:'inset(0 -22px 90% -22px round 18px)',opacity:.15,transform:'translateY(44px) rotateX(-6deg)'},
+     {clipPath:'inset(-24px -22px -22px -22px round 18px)',opacity:1,transform:'translateY(0) rotateX(0)'}]:
+    [{opacity:.1,translate:'0 28px'},{opacity:1,translate:'0 0'}];
+   animate(el,frame,{duration:card?680:540,delay:Math.min(2,n)*70,easing:'cubic-bezier(.17,.79,.23,1)',fill:'backwards'});
   }
  },{rootMargin:'0px 0px -2% 0px'});
  all('#proyek h2,.grid article,.paper,.split h2,.split article,.split>dl,.training li,.ventures article,#kontak h2,#kontak .actions,#kontak .socials').forEach(el=>obs.observe(el));
@@ -65,9 +108,37 @@ $('#mimi').addEventListener('click',()=>{
  animate($('#reply'),[{scale:.8,opacity:.4},{scale:1,opacity:1}],{duration:230});
 });
 function state(){
+ request();
  root.classList.toggle('rest',!!calm());
  if(calm()){animations.forEach(a=>a.cancel());targets.forEach(reset)}
 }
+// Let the primary actions follow a mouse slightly, without moving touch targets.
+for(const button of all('.contact,.actions a,.socials a,.ventures a')){
+ const resetPull=()=>button.style.removeProperty('translate');
+ button.addEventListener('pointermove',e=>{
+  if(calm()||!fine.matches||e.pointerType!=='mouse')return;
+  const r=button.getBoundingClientRect();
+  button.style.translate=((e.clientX-r.left)/r.width-.5)*10+'px '+((e.clientY-r.top)/r.height-.5)*8+'px';
+ });
+ ['pointerleave','pointercancel','blur'].forEach(type=>button.addEventListener(type,resetPull));
+ quiet.addEventListener('change',resetPull);
+}
+function sprinkle(target){
+ if(calm()||!target.animate||$('.petal'))return;
+ const r=target.getBoundingClientRect();
+ for(let i=0;i<8;i++){
+  const p=new Image(),angle=i*Math.PI/4;
+  p.className='petal';p.alt='';p.src=i%2?'spark.svg':'heart.svg';
+  p.style.left=r.left+r.width/2-9+'px';p.style.top=r.top+r.height/2-9+'px';
+  document.body.append(p);
+  const move=(d)=>'translate('+Math.cos(angle)*(r.width*.46+d)+'px,'+Math.sin(angle)*(r.height*.46+d)+'px)';
+  const a=p.animate([{transform:move(0)+' scale(.4)'},{transform:move(15)+' scale(1)',offset:.34,opacity:1},{transform:move(44)+' rotate(45deg) scale(.36)',opacity:0}],{duration:530,easing:'ease-out'});
+  animations.add(a);a.oncancel=a.onfinish=()=>{animations.delete(a);p.remove()};
+ }
+}
+catButton.addEventListener('click',()=>{root.classList.add('greeted');sprinkle(catButton)});
+all('.filters button,.intro .solid').forEach(b=>b.addEventListener('click',()=>sprinkle(b)));
+
 state();quiet.addEventListener('change',state);
 if(!limited && window.IntersectionObserver){
  function begin(){
@@ -117,9 +188,15 @@ async function initCharms(){
 
 (()=>{
  const album=document.querySelector('#album'), pics=[...document.querySelectorAll('.pic')];
+ const quietAlbum=()=>document.documentElement.classList.contains('rest');
  let active=0;
  function render(index){
+  const dir=index>active?1:-1;
   active=(index+pics.length)%pics.length;
+  if(album.open && !quietAlbum() && album.animate){
+   const page=album.querySelector('.print');
+   page.animate([{opacity:.5,transform:'perspective(700px) rotateY('+dir*16+'deg) scale(.97)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
+  }
   const name=pics[active].parentElement.querySelector('h3').textContent;
   const image=album.querySelector('.print');
   image.style.backgroundPosition=['left','center','right'][active];
