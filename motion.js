@@ -100,7 +100,7 @@ if(window.IntersectionObserver){
    animate(el,frame,{duration:card?680:540,delay:Math.min(2,n)*70,easing:'cubic-bezier(.17,.79,.23,1)',fill:'backwards'});
   }
  },{rootMargin:'0px 0px -2% 0px'});
- all('#proyek h2,.grid article,.paper,.split h2,.split article,.split>dl,.training li,.ventures article,#kontak h2,#kontak .actions,#kontak .socials').forEach(el=>obs.observe(el));
+ all('#proyek h2,.paper,.split h2,.split article,.split>dl,.training li,.ventures article,#kontak h2,#kontak .actions,#kontak .socials').forEach(el=>obs.observe(el));
 }
 $('#mimi').addEventListener('click',()=>{
  const cat=$('#mimi img');

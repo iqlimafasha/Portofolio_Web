@@ -4,7 +4,7 @@
 <meta name="description" content="Portofolio Iqlima Fasha Rizqia, lulusan Sistem Informasi di Depok. Yuk, kenalan lewat portofolio Iqlima Fasha Rizqia.">
 <link rel="stylesheet" href="style.css"><link rel="icon" href="heart.svg"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="album.css"><script defer src="motion.js"></script><link rel="stylesheet" href="world.css">
 <script>try{if(localStorage.getItem('qia-night')==='1')document.documentElement.dataset.night='true'}catch{}</script>
-<script defer src="lenis.js"></script><script defer src="world.js"></script></head>
+<script defer src="lenis.js"></script><script defer src="world.js"></script><link rel="stylesheet" href="scrapbook.css"><script defer src="scrapbook.js"></script></head>
 <body>
 <div class="welcome" aria-hidden="true">
  <svg viewBox="0 0 200 170" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -31,7 +31,8 @@ if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
 <div id="mixer" class="popover" hidden>
 <button id="music" aria-pressed="false">Musik <span>Putar</span></button>
 <label>Volume <input type="range" min="0" max="100" value="32" id="volume"></label>
-<button id="effects" aria-pressed="false">Efek suara <span>Mati</span></button><small role="status"></small>
+<button id="effects" aria-pressed="false">Efek suara <span>Mati</span></button>
+<button id="purr" aria-pressed="false">Suara Mimi <span>Mati</span></button><small role="status"></small>
 </div>
 <a class="contact" href="#kontak"><svg width="19" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Kontak</a>
 <button aria-expanded="false" aria-controls="nav" aria-label="Menu navigasi" id="menu"><i></i><i></i></button><div class="track" aria-hidden="true"><div class="reading"></div></div></div><div class="popover" id="guide" hidden><button aria-label="Tutup panduan">×</button><b>Hai, aku Mimi!</b><p></p><a href="#proyek"></a></div></header>
@@ -49,6 +50,8 @@ if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
 <span id="reply" role="status"></span><span class="sign" aria-hidden="true">Qia’s little world</span></div>
 <canvas id="charms" aria-hidden="true"></canvas><div class="confetti" aria-hidden="true"><img src="spark.svg" alt=""><img src="heart.svg" alt=""><img src="bow.svg" alt=""><img src="spark.svg" alt=""><img src="heart.svg" alt=""><img src="spark.svg" alt=""><img src="heart.svg" alt=""><img src="spark.svg" alt=""><img src="heart.svg" alt=""></div>
 </div></section>
+<div class="ribbon" aria-label="Bidang yang aku tekuni"><div class="belt"><div class="labels"><span>Analisis data</span><span>Desain web</span><span>Robotik</span><span>Organisasi</span><span>Bisnis</span><span>Hubungan masyarakat</span></div></div>
+<button type="button" aria-label="Jeda pita berjalan" aria-pressed="false" hidden>Ⅱ</button></div>
 <section id="proyek" class="wrap block">
 <h2>Album <em>proyekku</em></h2>
 <div class="album-tools" hidden><button class="round" aria-label="Proyek sebelumnya">←</button><span aria-live="polite"></span><button class="round" aria-label="Proyek berikutnya">→</button></div>
@@ -71,17 +74,23 @@ if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
 <p>Ini artikel dari skripsiku tentang lokasi kedai kopi di Depok. Di sini aku bahas cara mengolah data dari beberapa sumber dan membandingkan lokasi lewat peta interaktif.</p>
 </section>
 <section id="pengalaman">
+<div class="chapter"><div class="sheet">
+<svg class="wash" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+ <path pathLength="1" d="M-120 75 Q440 -65 1090 55 L-96 229 Q452 123 1100 198 L-114 403 Q532 291 1100 354 L-90 557 Q510 453 1100 508 L-55 712"/>
+</svg>
 <div class="totals wrap">
  <div><strong>400+</strong>kedai kopi yang aku petakan</div>
  <div><strong>900+</strong>rumah tangga yang aku wawancarai</div>
  <div><strong>5</strong>sekolah tempat aku ngajar robotik</div>
-</div><div class="wrap block split"><h2>Cerita <br><em>kerjaku</em></h2><div class="journal">
+</div><div class="work-head wrap"><h2>Cerita <em>kerjaku</em></h2>
+<div class="work-controls" hidden><button class="round" aria-label="Pengalaman sebelumnya">←</button><span>1 / 5</span><button class="round" aria-label="Pengalaman berikutnya">→</button></div></div>
+<div class="work-window" tabindex="0" role="region" aria-label="Album pengalaman kerja"><div class="journal">
 <article><small>Manajemen usaha</small><h3>Manajer</h3><b>CV Mars Electronics</b><p>Aku ikut mengelola usaha servis elektronik di Depok. <a class="plain" href="#bisnis">Tentang Mars Electronics</a></p></article>
 <article><small>Juni – September 2026</small><h3>Petugas Lapangan Sensus Ekonomi</h3><b>BPS Kota Depok</b><p>Waktu sensus, aku mewawancarai lebih dari 900 rumah tangga dan mengecek data lebih dari 200 usaha. Aku pakai FASIH untuk mencatat dan memeriksa datanya.</p></article>
 <article><small>Agustus 2024 – Januari 2026</small><h3>Trainer Robotik</h3><b>Bionix</b><p>Setiap minggu aku mengajar robotik dan dasar pemrograman di lima sekolah. Aku juga mencatat perkembangan anak-anak di kelas.</p></article>
 <article><small>Oktober – November 2021</small><h3>Host Live Streaming</h3><p>Waktu jadi host, aku mengenalkan produk sambil menjawab pertanyaan penonton yang masuk saat live.</p></article>
 <article><small>Januari – Juli 2021</small><h3>Staf Administrasi</h3><b>Mars Electronics</b><p>Aku mengurus arsip, memasukkan data, dan membuat laporan. Aku juga menjawab pertanyaan pelanggan lewat telepon dan email.</p></article>
-</div></div></section>
+</div></div></div></div></section>
 <section id="bisnis" class="wrap block" aria-labelledby="judul-bisnis">
 <h2 id="judul-bisnis">Dua <em>usahaku</em></h2>
 <div class="ventures">
@@ -132,7 +141,7 @@ if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
 <script>
 const mimi=document.querySelector('#mimi'),reply=document.querySelector('#reply');
 let step=0, timer;
-const notes=['Haii, aku Mimi!', 'Udah lihat proyek Qia?', 'CV Qia ada di atas!', 'Makasih sudah mampir!'];
+const notes=['Haii, aku Mimi!', 'Mau lihat album Qia?', 'Coba geser kartu proyeknya!', 'Kalau mau ngobrol sama Qia, klik Kontak, ya!'];
 mimi.onclick=()=>{clearTimeout(timer);reply.textContent=notes[step++%notes.length];timer=setTimeout(()=>reply.textContent='',3800)};
 
 const menu=document.querySelector('#menu'),nav=document.querySelector('nav');
@@ -148,4 +157,4 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches && !location.hash){
  step=1
  timer=setTimeout(()=>reply.textContent='',4400)
 }
-</script><audio id="song" preload="none" loop src="qia.mp3"></audio><audio id="chime" preload="none" src="pop.mp3"></audio></body></html>
+</script><audio id="song" preload="none" loop src="qia.mp3"></audio><audio id="chime" preload="none" src="pop.mp3"></audio><audio id="meow" preload="none" src="mimi.mp3"></audio></body></html>

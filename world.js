@@ -5,6 +5,8 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const calm=()=>reduced.matches||root.classList.contains('rest');
 const sound=$('#sound'),night=$('#night'),mixer=$('#mixer'),music=$('#music'),fx=$('#effects');
 const guide=$('#guide'),mimi=$('.flight'),song=$('#song'),pop=$('#chime'),volume=$('#volume');
+const voice=$('#purr'),meow=$('#meow');
+let voiceOn=false;
 const pressed=(b,v)=>b.setAttribute('aria-pressed',String(v));
 function theme(dark){
  if(dark)root.dataset.night='true';else delete root.dataset.night;
@@ -21,10 +23,12 @@ function audioState(){
  pressed(fx,effectsOn);
  music.firstElementChild.textContent=song.paused?'Putar':'Jeda';
  fx.firstElementChild.textContent=effectsOn?'Aktif':'Mati';
- sound.classList.toggle('on',effectsOn||!song.paused);
+ pressed(voice,voiceOn);
+ voice.firstElementChild.textContent=voiceOn?'Aktif':'Mati';
+ sound.classList.toggle('on',effectsOn||voiceOn||!song.paused);
 }
 let effectsOn=false;
-function setVolume(){song.volume=volume.value/100;pop.volume=volume.value/100*.87}
+function setVolume(){song.volume=volume.value/100;pop.volume=volume.value/100*.87;meow.volume=volume.value/100*.9}
 volume.oninput=setVolume;setVolume();
 const status=mixer.querySelector('[role=status]');
 music.onclick=async()=>{
@@ -33,9 +37,21 @@ music.onclick=async()=>{
  try{await song.play()}catch{status.textContent='Musiknya belum bisa diputar. Coba lagi, ya.'}
 };
 song.onplay=song.onpause=audioState;
+function purr(){
+ if(!voiceOn||document.hidden)return;
+ meow.currentTime=0;meow.playbackRate=0.96+Math.random()*.15;
+ meow.play().catch(e=>{if(e.name!=='AbortError')status.textContent='Suara Mimi belum bisa diputar.'});
+}
+voice.onclick=()=>{
+ voiceOn=!voiceOn;status.textContent='';audioState();
+ if(voiceOn)purr();else meow.pause();
+};
+mimi.addEventListener('click',purr);
+$('#mimi').addEventListener('click',purr);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)meow.pause()});
 fx.onclick=()=>{effectsOn=!effectsOn;status.textContent='';audioState()};
 document.addEventListener('click',e=>{
- if(!effectsOn||!e.target.closest('a,button,summary')||music.contains(e.target))return;
+ if(voice.contains(e.target)||e.target.closest('#mimi,.flight')||!effectsOn||!e.target.closest('a,button,summary')||music.contains(e.target))return;
  pop.currentTime=0;
  pop.play().catch(()=>{status.textContent='Efek suaranya belum bisa diputar.'});
 });
@@ -123,49 +139,4 @@ if('IntersectionObserver' in window){
  observer.observe(totals);
 }
 
-const track=$('#proyek .grid'),cards=[...track.children],controls=$('.album-tools');
-const counter=controls.querySelector('span');
-let selected=-1,frame=0;
-track.classList.add('deck');controls.hidden=false;
-function refresh(){
- frame=0;
- let closest=0,delta=Infinity;
- const middle=track.scrollLeft+track.clientWidth/2;
- for(const [i,card] of cards.entries()){
-  const diff=(card.offsetLeft+card.offsetWidth/2-middle)/card.offsetWidth;
-  const edge=Math.min(1,Math.abs(diff));
-  if(Math.abs(diff)<delta){delta=Math.abs(diff);closest=i}
-  card.style.setProperty('--lean',calm()?'0deg':(Math.sign(diff)*edge*3.8)+'deg');
-  card.style.setProperty('--size',calm()?1:1-edge*.075);
-  card.style.setProperty('--alpha',1-edge*.14);
- }
- if(closest!==selected){
-  selected=closest;
-  counter.textContent=(selected+1)+' / '+cards.length;
-  cards.forEach((el,i)=>el.setAttribute('aria-current',String(i===selected)));
- }
-}
-function move(index,instant=false){
- const card=cards[(index+cards.length)%cards.length];
- track.scrollTo({left:card.offsetLeft-(track.clientWidth-card.offsetWidth)/2,
-   behavior:instant||calm()?'instant':'smooth'});
-}
-track.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(refresh)},{passive:true});
-controls.firstElementChild.onclick=()=>move(selected-1);
-controls.lastElementChild.onclick=()=>move(selected+1);
-track.addEventListener('keydown',e=>{
- if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
- e.preventDefault();track.focus({preventScroll:true});move(selected+(e.key==='ArrowRight'?1:-1));
-});
-cards.forEach((card,i)=>{
- card.addEventListener('focusin',()=>{if(i!==selected)move(i)});
- card.addEventListener('click',e=>{if(!e.target.closest('button,a,summary')&&i!==selected)move(i)});
-});
-move(innerWidth>900?1:0,true);refresh();
-let trackWidth=track.clientWidth;
-if(window.ResizeObserver)new ResizeObserver(()=>{
- if(trackWidth===track.clientWidth)return;
- trackWidth=track.clientWidth;move(selected,true);refresh();
-}).observe(track);
-reduced.addEventListener('change',refresh);
 })();
