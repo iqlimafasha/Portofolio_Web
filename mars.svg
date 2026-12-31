@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 236">
+ <g stroke="#50352a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <ellipse cx="270" cy="217" rx="202" ry="10" stroke="none" fill="#794424" opacity=".12"/>
+ <path d="M115 70h310v142H115z" fill="#ffefcc"/><rect x="130" y="96" width="233" height="92" fill="#fffdf8"/><path d="M140 117l12-11m-12 25 22-20" stroke="#efdbbf"/>
+ <path d="M370 96h44v116h-44z" fill="#688c96"/><path d="M377 111h29v56h-29z" fill="#fff9eb"/><circle cx="380" cy="179" r="3" fill="#fff"/>
+ <rect x="123" y="184" width="245" height="11" rx="5" fill="#ffc765"/>
+ <rect x="173" y="115" width="103" height="62" rx="10" fill="#b8dfe2"/><path d="M190 127h58v38h-58z" fill="#fff9e8"/><path d="M200 145l13-11m-10 22 23-19m37-10v8m0 8v2M190 178v6m69-6v6M211 115l-14-11m21 11 11-12"/>
+ <path d="M303 178v-58q0-7 8-7h35q7 0 7 7v58z" fill="#fff6cd"/><path d="M304 138h47m-38-16v7m0 17v13"/>
+ <rect x="110" y="9" width="320" height="52" rx="18" fill="#688c96"/>
+ <text x="270" y="43" font-family="sans-serif" font-size="27" font-weight="bold" text-anchor="middle" stroke="none" fill="white">Mars Electronics</text><path d="M110 58h32L126 86v3a18 16 0 0 1-36 0v-3Z" fill="#ffc765"/><path d="M142 58h32L162 86v3a18 16 0 0 1-36 0v-3Z" fill="#fffcf2"/><path d="M174 58h32L198 86v3a18 16 0 0 1-36 0v-3Z" fill="#ffc765"/><path d="M206 58h32L234 86v3a18 16 0 0 1-36 0v-3Z" fill="#fffcf2"/><path d="M238 58h32L270 86v3a18 16 0 0 1-36 0v-3Z" fill="#ffc765"/><path d="M270 58h32L306 86v3a18 16 0 0 1-36 0v-3Z" fill="#fffcf2"/><path d="M302 58h32L342 86v3a18 16 0 0 1-36 0v-3Z" fill="#ffc765"/><path d="M334 58h32L378 86v3a18 16 0 0 1-36 0v-3Z" fill="#fffcf2"/><path d="M366 58h32L414 86v3a18 16 0 0 1-36 0v-3Z" fill="#ffc765"/><path d="M398 58h32L450 86v3a18 16 0 0 1-36 0v-3Z" fill="#fffcf2"/><path d="M90 86h360M49 213h442"/>
+ <g id="plant"><path d="M84 180c-63-40-17-56-1-18-17-77 29-46 10 0 30-42 51 0 0 18z" fill="#bdd1a5"/><path d="M66 177h47l-8 36H74z" fill="#f9ad84"/><path d="M62 175h55v10H62z" fill="#ffdbb3"/></g>
+ <use href="#plant" transform="translate(540) scale(-1 1)"/>
+ <path fill="#ffdd82" d="M58 39q0 16-13 18 13 1 13 17 2-16 15-17-14-3-15-18zM483 81q0 16-13 18 13 1 13 17 2-16 15-17-14-3-15-18z"/></g></svg>
