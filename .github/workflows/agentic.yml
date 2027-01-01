@@ -1,0 +1,44 @@
+name: Portfolio Lighthouse
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install local audit tools
+        run: npm install --no-save --no-audit --no-fund lighthouse@13.9.1 wrangler@4.177.0 @sparticuz/chromium@158.0.1
+      - name: Test the Worker and WebMCP locally
+        run: |
+          set -euo pipefail
+          export CHROME_PATH="$(node --input-type=module -e "import c from '@sparticuz/chromium';console.log(await c.executablePath())")"
+          test -x "$CHROME_PATH"
+          node_modules/.bin/wrangler dev --local --port 9429 --ip 127.0.0.1 --show-interactive-dev-session=false > "$RUNNER_TEMP/worker.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          url=http://127.0.0.1:9429/
+          curl -fsS --retry 15 --retry-connrefused --retry-delay 2 "$url" -o /dev/null || { cat "$RUNNER_TEMP/worker.log"; exit 1; }
+          node_modules/.bin/lighthouse "$url" --only-categories=agentic-browsing,accessibility,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --disable-gpu --enable-blink-features=WebMCP" --output=json --output-path="$RUNNER_TEMP/results.json" --no-enable-error-reporting --quiet
+          node <<'JS'
+          const {audits, categories} = require(process.env.RUNNER_TEMP + '/results.json')
+          const tools = audits['webmcp-registered-tools'].details?.items.flatMap(s => s.value.items.map(row => row.tool)) || []
+          const expected = ['get_profile','get_experience','get_projects','get_education','get_certifications','get_publications','get_businesses','get_cv','search_portfolio']
+          const checks = ['webmcp-schema-validity','agent-accessibility-tree','llms-txt','ard-schema']
+          const cls = audits['cumulative-layout-shift'].numericValue
+          const summary = ['## Portfolio Lighthouse', 'WebMCP tools: ' + tools.join(', '), 'CLS: ' + cls, 'SEO: ' + categories.seo.score, 'Accessibility: ' + categories.accessibility.score, ...checks.map(k => k + ': ' + audits[k].score)]
+          require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary.join('\n\n') + '\n')
+          require('node:assert/strict').deepEqual(tools.sort(), expected.sort())
+          if (checks.some(k => audits[k].score !== 1) || !Number.isFinite(cls) || cls > 0.1 || categories.seo.score !== 1 || categories.accessibility.score !== 1) process.exitCode = 1
+          JS
