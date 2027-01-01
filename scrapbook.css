@@ -92,3 +92,10 @@
  .work-window{container-type:inline-size}
  #pengalaman article{width:82cqw}
 }
+
+/* Keep the ribbon static from first paint, even before motion.js loads. */
+@media (prefers-reduced-motion:reduce){
+ .ribbon .belt{justify-content:center;width:auto;padding-inline:55px}
+ .ribbon .labels{flex-wrap:wrap;justify-content:center}
+ .ribbon .labels[aria-hidden],.ribbon button{display:none}
+}
