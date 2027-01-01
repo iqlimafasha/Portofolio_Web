@@ -59,6 +59,24 @@ save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http:
 
 const html = read('index.html')
 const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
+// Google ProfilePage expects a complete ISO timestamp if an optional date is supplied.
+const page = graph['@graph'].find(item => item['@type'] === 'ProfilePage')
+if (!page?.mainEntity?.['@id'] || !graph['@graph'].some(item =>
+  item['@type'] === 'Person' && item['@id'] === page.mainEntity['@id'])) {
+  throw Error('ProfilePage must reference its Person')
+}
+for (const key of ['dateCreated', 'dateModified']) {
+  if (!(key in page)) continue
+  const value = page[key]
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value) ||
+      !Number.isFinite(Date.parse(value)) ||
+      new Date(value.slice(0,10)).toISOString().slice(0,10) !== value.slice(0,10)) {
+    throw Error('Invalid ProfilePage datetime: ' + key)
+  }
+}
+if (page.dateCreated && page.dateModified && Date.parse(page.dateCreated) > Date.parse(page.dateModified)) {
+  throw Error('Profile creation cannot be later than modification')
+}
 save('profile.json', graph)
 
 const searchPath = '/.well-known/search'
@@ -100,6 +118,12 @@ save(card.slice(1), {
   remotes:[{type:'streamable-http',url:'https://1a4a51f1-2d47-44af-bf29-678f5acba8c6.search.ai.cloudflare.com/mcp'}]
 })
 save('.well-known/ai-catalog.json',{specVersion:'0.9',entries:[
-  {identifier:'urn:air:iqlimafasha.my.id:portfolio:mcp',type:cardType,url:base+card}
+  {identifier:'urn:air:iqlimafasha.my.id:portfolio:mcp',type:cardType,url:base+card,
+   representativeQueries:[
+     'Siapa Iqlima Fasha Rizqia dan apa latar belakang pendidikannya?',
+     'Apa pengalaman kerja Qia di bidang HR dan operasional data?',
+     'Proyek analisis data apa saja yang dikerjakan Iqlima Fasha Rizqia?',
+     'Apa peran Qia di CV Mars Electronics dan DearQia Store?'
+   ]}
 ]})
 console.log('Portfolio pages in sitemap:',urls.length)

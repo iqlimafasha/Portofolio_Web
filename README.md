@@ -37,3 +37,9 @@ Wrangler menjalankan `node build.mjs` sebelum mengemas Worker. Jalankan perintah
 - Katalog API mengarah ke `/openapi.json`. Katalog AI mengarah ke kartu MCP layanan publik Cloudflare AI Search. Jika alamat MCP berubah, uji koneksi serta hasil pencariannya sebelum mengubah alamat di `build.mjs`.
 - Perbarui `qia-profile.md` untuk mengubah panduan agen. Proses build akan membuat indeks dan menghitung ulang digest berkas.
 - Setelah deploy, periksa `/sitemap.xml`, `/.well-known/api-catalog`, `/.well-known/ai-catalog.json`, dan `/.well-known/agent-skills/index.json`. Status pengindeksan dilihat terpisah di Google Search Console dan Bing Webmaster Tools.
+
+## WebMCP dan pemeriksaan otomatis
+
+- Browser dengan WebMCP dapat memanggil delapan fungsi baca profil dan satu pencarian lokal di `webmcp.js`. Pencarian tidak mengirim kueri ke server. Tautan PDF dikembalikan tanpa membuka dokumen. Browser lain tetap menggunakan halaman yang sama.
+- Kueri contoh katalog AI ada di `build.mjs`. Jika profil disunting, perbarui `dateModified` di JSON-LD dengan waktu suntingan sebenarnya dalam format ISO 8601 lengkap dan zona waktu. Jangan membuat tanggal baru untuk perubahan gaya atau setiap kali build berjalan. Kosongkan dengan menghapus properti opsional yang waktunya tidak diketahui.
+- GitHub Actions menjalankan Portfolio Lighthouse pada push ke main dan bisa dijalankan manual. Pengujian memakai Worker lokal dan Chromium dengan WebMCP eksperimental aktif. Hasilnya tidak mengukur status indeks Google atau aktivasi uji coba domain. Periksa ringkasan run untuk hasil tiap audit.
