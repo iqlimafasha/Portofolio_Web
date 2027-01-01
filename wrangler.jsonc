@@ -3,6 +3,7 @@
   "main": "worker.mjs",
   "compatibility_date": "2026-12-01",
   "keep_vars": true,
+  "build": { "command": "node build.mjs", "watch_dir": ["index.html", "qia-profile.md", "build.mjs"] },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",

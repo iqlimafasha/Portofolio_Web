@@ -140,3 +140,12 @@ details[open] .read,details:not([open]) .close{display:none}
     html::-webkit-scrollbar-thumb:active { background: var(--ink); }
   }
 }
+
+#faq summary{gap:1rem;min-height:48px;padding-block:1rem;line-height:1.4}
+#faq summary::after{flex:none}
+#faq details:first-child summary{border-top:0}
+#faq details p{margin:0 0 1.2rem}
+#faq summary:focus-visible{outline-offset:0}
+#faq details p{padding-top:.5rem}
+/* Match the canvas bounds used by initCharms before the sprite sheets load. */
+#beranda #charms{left:-110px;width:calc(100% + 220px);height:100%}

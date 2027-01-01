@@ -20,9 +20,18 @@ function varyAccept(headers) {
 // Extract the public portfolio from the source HTML, before any animation or carousel clones.
 async function portfolioMarkdown(response) {
   const base = 'https://iqlimafasha.my.id/'
-  const blocks = ['# Iqlima Fasha Rizqia (Qia)', '[Portofolio resmi](' + base + ')']
+  const discovery = [
+    '---', 'agent:',
+    '  instructions: "Search the public portfolio of Iqlima Fasha Rizqia (Qia) for work experience, projects, research and businesses. Results are Markdown excerpts."',
+    '  endpoint: "https://iqlimafasha.my.id/.well-known/search?q={query}"',
+    '  method: "GET"',
+    '  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"',
+    '---'
+  ].join('\n')
+  const blocks = [discovery, '# Iqlima Fasha Rizqia (Qia)', '[Portofolio resmi](' + base + ')']
   const parser = new HTMLRewriter()
   const selectors = [
+    '#faq summary',
     'main section h2', 'main section h3', 'main section p', 'main section dt',
     'main section dd', 'main article small', '#pengalaman article b',
     '#publikasi small', '#sertifikasi li', '#bisnis article > a', '#kontak .socials a'
@@ -33,7 +42,7 @@ async function portfolioMarkdown(response) {
     parser.on(selector, {
       element(el) {
         const tag = el.tagName
-        const prefix = {h2:'## ', h3:'### ', dt:'### ', li:'- '}[tag] || ''
+        const prefix = {h2:'## ', h3:'### ', dt:'### ', summary:'### ', li:'- '}[tag] || ''
         const block = {text: '', tag}
         active = block
         const href = el.getAttribute('href')
@@ -77,6 +86,13 @@ export default {
     const asset = await env.ASSETS.fetch(source)
     const headers = new Headers(asset.headers)
     varyAccept(headers)
+    for (const link of [
+      '</.well-known/api-catalog>; rel="api-catalog"',
+      '</.well-known/ai-catalog.json>; rel="ai-catalog"',
+      '</openapi.json>; rel="service-desc"; type="application/json"',
+      '</.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"',
+      '</profile.json>; rel="alternate"; type="application/json"'
+    ]) headers.append('Link', link)
     if (!markdown || asset.status !== 200 || !headers.get('Content-Type')?.startsWith('text/html')) {
       return new Response(asset.body, {status: asset.status, headers})
     }

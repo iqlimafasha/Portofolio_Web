@@ -14,3 +14,27 @@
 /llms.txt
   Access-Control-Allow-Origin: *
   Link: <https://iqlimafasha.my.id/>; rel="canonical"
+
+/.well-known/api-catalog
+  Content-Type: application/linkset+json
+  Access-Control-Allow-Origin: *
+
+/.well-known/ai-catalog.json
+  Access-Control-Allow-Origin: *
+
+/.well-known/agent-skills/*
+  Access-Control-Allow-Origin: *
+
+/.well-known/agent-skills/qia-profile/SKILL.md
+  Content-Type: text/markdown; charset=utf-8
+
+/portfolio/mcp/server-card
+  Content-Type: application/mcp-server-card+json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/openapi.json
+  Access-Control-Allow-Origin: *
+
+/sitemap.xml
+  Cache-Control: public, max-age=0, must-revalidate

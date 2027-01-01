@@ -41,6 +41,9 @@
         },
         {
           "@id": "https://iqlimafasha.my.id/#sertifikasi"
+        },
+        {
+          "@id": "https://iqlimafasha.my.id/#faq"
         }
       ]
     },
@@ -107,14 +110,16 @@
       "sameAs": [
         "https://www.instagram.com/marselectronics.official/"
       ],
-      "description": "Usaha servis elektronik di Cilodong, Depok."
+      "description": "Usaha servis elektronik di Cilodong, Depok.",
+      "alternateName": "Mars Electronics"
     },
     {
       "@type": "Organization",
       "@id": "https://iqlimafasha.my.id/#dearqia",
       "name": "DearQia Store",
       "url": "https://www.instagram.com/dearqia.store/",
-      "description": "Toko online milik Iqlima Fasha Rizqia."
+      "description": "Toko online milik Iqlima Fasha Rizqia.",
+      "alternateName": "DearQia"
     },
     {
       "@type": "WebPageElement",
@@ -184,7 +189,15 @@
       "about": {
         "@id": "https://iqlimafasha.my.id/#qia"
       },
-      "description": "Qia adalah manajer CV Mars Electronics dan pemilik DearQia Store."
+      "description": "Qia adalah manajer CV Mars Electronics dan pemilik DearQia Store.",
+      "mentions": [
+        {
+          "@id": "https://iqlimafasha.my.id/#mars-electronics"
+        },
+        {
+          "@id": "https://iqlimafasha.my.id/#dearqia"
+        }
+      ]
     },
     {
       "@type": "WebPageElement",
@@ -225,6 +238,15 @@
         "@id": "https://iqlimafasha.my.id/#qia"
       },
       "description": "Pelatihan Codeless Data Science dan Fullstack Web Developer di NF Academy serta sertifikasi Basic Proficiency in KNIME Analytics Platform."
+    },
+    {
+      "@type": "WebPageElement",
+      "@id": "https://iqlimafasha.my.id/#faq",
+      "name": "Pertanyaan tentang Qia",
+      "url": "https://iqlimafasha.my.id/#faq",
+      "about": {
+        "@id": "https://iqlimafasha.my.id/#qia"
+      }
     }
   ]
 }
