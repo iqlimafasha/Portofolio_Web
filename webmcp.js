@@ -20,13 +20,17 @@
     title: text(dt), details: [text(dt.nextElementSibling)]
   }))
   const cv = new URL(document.querySelector('#tentang a[download]').getAttribute('href'), home)
+  const orcid = person.identifier?.propertyID === 'ORCID' ? person.identifier.url : null
   const sections = {
     profile: ['tentang', [person.name, person.alternateName, person.description, ...person.sameAs]],
     experience: ['pengalaman', cards('pengalaman')],
     projects: ['proyek', cards('proyek')],
     education: ['tentang', list(document, '#tentang h3 + p')],
     certifications: ['sertifikasi', list(document, '#sertifikasi li')],
-    publications: ['publikasi', list(document, '#publikasi small,#publikasi h2,#publikasi p')],
+    publications: ['publikasi', [
+      ...list(document, '#publikasi small,#publikasi h2,#publikasi p:not(.researcher)'),
+      ...(orcid ? ['Profil ORCID ' + person.name + ' · ' + orcid] : [])
+    ]],
     businesses: ['bisnis', cards('bisnis')],
     cv: ['tentang', [cv.href]],
     organisasi: ['organisasi', [...cards('organisasi'), ...pairs('organisasi')]],
@@ -40,7 +44,7 @@
     projects: 'Lihat proyek Qia, metode analisis, teknologi dan hasil yang dilaporkan.',
     education: 'Lihat perguruan tinggi, program studi, masa studi dan IPK Qia.',
     certifications: 'Lihat semua sertifikasi dan pelatihan Qia beserta penyelenggara dan tahun.',
-    publications: 'Baca judul penelitian Qia, nama jurnal, status penerbitan dan ringkasannya.',
+    publications: 'Baca judul penelitian Qia, nama jurnal, status penerbitan, ringkasan, dan profil ORCID Qia.',
     businesses: 'Lihat peran Qia di CV Mars Electronics dan DearQia Store serta bidang usahanya.',
     cv: 'Dapatkan tautan PDF CV publik Iqlima Fasha Rizqia tanpa mengunduh berkas.'
   }

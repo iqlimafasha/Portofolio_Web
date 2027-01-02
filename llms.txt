@@ -18,6 +18,7 @@
 
 - [Portofolio utama](https://iqlimafasha.my.id/)
 - [Data profil dalam JSON-LD](https://iqlimafasha.my.id/profile.json)
+- [Profil peneliti Iqlima Fasha Rizqia di ORCID](https://orcid.org/0009-0007-0491-2970)
 - [LinkedIn](https://www.linkedin.com/in/iqlima-fasha-rizqia/)
 - [Instagram](https://www.instagram.com/iqlimafsha/)
 - [GitHub](https://github.com/iqlimafasha)

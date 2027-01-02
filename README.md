@@ -41,6 +41,8 @@ Kalau kamu lebih nyaman dengan tampilan yang tenang, nyalakan pengaturan kurangi
 
 Ketiganya memakai **data contoh**. Peta hanya menampilkan 12 titik ilustrasi, kategori film sudah ditentukan, dan pilihan jam tidak membuat reservasi.
 
+<p align="center">📖 <a href="https://orcid.org/0009-0007-0491-2970"><strong>Profil peneliti Qia di ORCID</strong></a></p>
+
 ## <img src="spark.svg" width="25" alt=""> Di luar album
 
 Waktu kuliah, aku pernah memimpin [Forum Perempuan STT-NF](https://iqlimafasha.my.id/#organisasi). Sekarang aku ikut mengelola [CV Mars Electronics dan DearQia Store](https://iqlimafasha.my.id/#bisnis). Kalau mau kenal aku dari sisi lain, kamu bisa buka catatan berikut.
