@@ -288,7 +288,7 @@
 </script>
 <link rel="stylesheet" href="style.css"><link rel="icon" href="heart.svg"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="album.css"><script defer src="webmcp.js"></script><script defer src="motion.js"></script><link rel="stylesheet" href="world.css">
 <script>try{if(localStorage.getItem('qia-night')==='1')document.documentElement.dataset.night='true'}catch{}</script>
-<script defer src="lenis.js"></script><script defer src="world.js"></script><link rel="stylesheet" href="scrapbook.css"><script defer src="scrapbook.js"></script></head>
+<script defer src="lenis.js"></script><script defer src="world.js"></script><link rel="stylesheet" href="scrapbook.css"><script defer src="scrapbook.js"></script><link rel="stylesheet" href="keepsake.css"><script defer src="keepsake.js"></script></head>
 <body>
 <div class="welcome" aria-hidden="true">
  <svg viewBox="0 0 200 170" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -320,10 +320,10 @@ if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
 </div>
 <a class="contact" href="#kontak"><svg width="19" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Kontak</a>
 <button aria-expanded="false" aria-controls="nav" aria-label="Menu navigasi" id="menu"><i></i><i></i></button><div class="track" aria-hidden="true"><div class="reading"></div></div></div><div class="popover" id="guide" hidden><button aria-label="Tutup panduan">×</button><b>Hai, aku Mimi!</b><p></p><a href="#proyek"></a></div></header>
-<div class="passage" aria-hidden="true"><img src="bow.svg" alt=""></div>
+<div class="passage" aria-hidden="true"><img src="bow.svg" alt=""><span></span></div>
 <main>
 <section id="beranda">
-<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap hero">
+<div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="sky" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap hero">
 <div class="intro">
 <h1><span class="word"><span>Halo,</span></span> <span class="word"><span>aku</span></span><br><em class="word"><span>Iqlima!</span></em><img src="heart.svg" alt=""></h1>
 <div class="hello">Yuk, kenalan lewat portofolio ini!</div>
@@ -340,16 +340,25 @@ if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
 <h2>Album <em>proyekku</em></h2>
 <div class="album-tools" hidden><button class="round" aria-label="Proyek sebelumnya">←</button><span aria-live="polite"></span><button class="round" aria-label="Proyek berikutnya">→</button></div>
 <div class="grid" role="region" aria-label="Kartu proyek" tabindex="0" data-lenis-prevent-horizontal>
-<article><button class="pic" aria-label="Perbesar ilustrasi Peta kedai kopi Depok" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8M10 6v8"/></svg></button><small>Riset skripsi · Geospasial</small><h3>Peta kedai kopi Depok</h3><p>Kalau mau buka kedai kopi di Depok, enaknya di mana, ya? Ini yang aku bahas di skripsiku.</p>
+<article><button class="pic" aria-label="Buka album dan simulasi Peta kedai kopi Depok" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8M10 6v8"/></svg></button><small>Riset skripsi · Geospasial</small><h3>Peta kedai kopi Depok</h3><p>Kalau mau buka kedai kopi di Depok, enaknya di mana, ya? Ini yang aku bahas di skripsiku.</p>
 <details><summary><span class="read">Selengkapnya</span><span class="close">Tutup</span></summary><p>Aku mengumpulkan data lebih dari 400 kedai kopi di Depok. Lokasinya aku kelompokkan pakai <em>Mixed-Source Weighted K-Means</em>, lalu aku tampilkan di peta interaktif.</p><p><a class="plain" href="#publikasi">Lihat publikasi ilmiah</a></p></details></article>
-<article><button class="pic" aria-label="Perbesar ilustrasi Netflix Predictor" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8M10 6v8"/></svg></button><small>Analisis data · KNIME</small><h3>Netflix Predictor</h3><p>Di proyek ini, aku belajar memprediksi kategori usia penonton dari data film dan serial Netflix.</p>
+<article><button class="pic" aria-label="Buka album dan simulasi Netflix Predictor" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8M10 6v8"/></svg></button><small>Analisis data · KNIME</small><h3>Netflix Predictor</h3><p>Di proyek ini, aku belajar memprediksi kategori usia penonton dari data film dan serial Netflix.</p>
 <details><summary><span class="read">Selengkapnya</span><span class="close">Tutup</span></summary><p>Aku pakai KNIME untuk mengolah 6.234 baris dan 12 kolom data. Setelah merapikan data yang kosong, aku bagi datanya jadi 80% untuk latihan dan 20% untuk pengujian. Hasil AUC model Decision Tree-nya 0,740.</p><p>Hasilnya aku tunjukkan lewat dasbor di Showcase Day NF Academy, Desember 2024.</p></details></article>
-<article><button class="pic" aria-label="Perbesar ilustrasi E-Room" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8M10 6v8"/></svg></button><small>Desain antarmuka · Web</small><h3>E-Room</h3><p>E-Room itu aplikasi untuk pinjam ruangan yang aku buat bareng teman-teman di NF Academy.</p>
+<article><button class="pic" aria-label="Buka album dan simulasi E-Room" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8M10 6v8"/></svg></button><small>Desain antarmuka · Web</small><h3>E-Room</h3><p>E-Room itu aplikasi untuk pinjam ruangan yang aku buat bareng teman-teman di NF Academy.</p>
 <details><summary><span class="read">Selengkapnya</span><span class="close">Tutup</span></summary><p>Bagianku merancang tampilan dan membantu membuat antarmukanya. Kami pakai Laravel, MySQL, Git, dan GitHub.</p></details></article>
 </div></section>
 <dialog data-lenis-prevent id="album" aria-labelledby="caption">
 <button type="button" class="exit" aria-label="Tutup album" autofocus>×</button>
-<div class="print" role="img"></div><div class="paging"><button aria-label="Sebelumnya">←</button><div aria-live="polite"><h3 id="caption"></h3><small></small></div><button aria-label="Berikutnya">→</button></div>
+<div class="leaf">
+<div class="print" role="img"></div>
+<div id="sample" hidden>
+ <span class="demo-label">Simulasi · Data contoh</span>
+ <div id="stage"></div>
+ <div class="sample-options" role="group" aria-label="Pilihan simulasi"></div>
+ <div class="outcome" role="status"></div>
+</div>
+</div>
+<button type="button" id="demo-toggle" hidden aria-expanded="false" aria-controls="sample">Coba simulasi</button><div class="paging"><button aria-label="Sebelumnya">←</button><div aria-live="polite"><h3 id="caption"></h3><small></small></div><button aria-label="Berikutnya">→</button></div>
 </dialog>
 <section id="publikasi" class="wrap paper">
 <small>Publikasi ilmiah · 2026 · SINTA 2</small>
@@ -433,7 +442,28 @@ if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
 <a rel="me" href="https://www.instagram.com/iqlimafsha/">Instagram</a>
 <a rel="me" href="https://github.com/iqlimafasha">GitHub</a>
 </div><div class="signature">Salam kenal, Qia <img src="heart.svg" width="24" alt=""></div></div></section>
-</main><footer class="wrap">© 2027 Iqlima Fasha Rizqia <a href="#beranda">Balik ke atas</a></footer>
+</main>
+<footer>
+<div class="closing">
+ <div class="keepsake wrap">
+  <div class="final-words">
+   <span class="final-kicker">Dari Qia &amp; Mimi <img width="24" src="heart.svg" alt=""></span>
+   <strong>Sampai <em>jumpa!</em></strong>
+   <div id="goodbye" role="status">Sebelum pulang, mau cap kaki Mimi?</div>
+  </div>
+  <div class="postcard">
+   <svg aria-hidden="true" viewBox="0 0 360 185" class="traces" fill="none">
+    <path d="M4 135Q40 147 61 112T99 82C147 76 121 141 100 119C72 89 156 39 201 73S263 137 308 86" stroke="#b27648" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 7"/>
+    <path d="m243 30 44 16-39 18 9-15Z" fill="#ffdc92" stroke="#743f2c" stroke-width="2"/><path d="m257 49 30-3" stroke="#743f2c" stroke-width="2"/>
+   </svg>
+   <img class="last-bow" src="bow.svg" width="74" alt="">
+   <button type="button" class="last-cat" aria-label="Beri cap kaki Mimi" disabled><img src="mimi.webp" width="480" height="480" alt=""></button>
+   <div class="prints" aria-hidden="true"></div>
+   <button type="button" class="stamp-action" hidden>Cap kaki Mimi</button>
+  </div>
+ </div>
+</div>
+<div class="wrap legal">© 2027 Iqlima Fasha Rizqia <a href="#beranda">Balik ke atas ↑</a></div></footer>
 <script>
 const mimi=document.querySelector('#mimi'),reply=document.querySelector('#reply');
 let step=0, timer;

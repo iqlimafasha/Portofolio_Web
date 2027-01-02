@@ -11,7 +11,7 @@ const catButton=$('#mimi'),dock=$('.logo img'),catIcon=catButton.querySelector('
 const travelCat=document.createElement('button');
 travelCat.className='flight';travelCat.setAttribute('aria-label','Tanya Mimi');travelCat.setAttribute('aria-controls','guide');travelCat.setAttribute('aria-expanded','false');travelCat.append(catIcon.cloneNode());
 travelCat.hidden=true;document.body.append(travelCat);
-const stamp=$('.welcome');
+const stamp=$('.welcome'),finish=$('.last-cat');
 // The animation never captures input. Dismiss early on navigation.
 function dismissStamp(){stamp.remove()}
 stamp.addEventListener('animationend',e=>{if(e.target===stamp)dismissStamp()});
@@ -23,9 +23,22 @@ function fly(){
  root.classList.toggle('away',scrollY>hero.offsetHeight);
  root.classList.toggle('flying',t>0);
  root.classList.toggle('docked',t===1);
- travelCat.hidden=t===0;travelCat.tabIndex=t===1?0:-1;
- if(!t)return;
+ const remaining=root.scrollHeight-innerHeight-scrollY;
+ const land=t===1?Math.max(0,Math.min(1,1-(remaining-158)/Math.min(300,innerHeight*.35))):0;
+ root.classList.toggle('landing',land>0);
+ root.classList.toggle('landed',land===1);
+ travelCat.tabIndex=t===1&&!land?0:-1;
+ travelCat.hidden=t===0||land===1;
+ if(!t||land===1)return;
  const spot=dock.getBoundingClientRect(),size=catButton.offsetWidth;
+ if(land>0){
+  const dest=finish.getBoundingClientRect(),u=land*land*(3-2*land),arc=Math.sin(land*Math.PI);
+  const width=spot.width*1.07*(1-u)+dest.width*u;
+  const x=(spot.left+spot.width/2)*(1-u)+(dest.left+dest.width/2)*u+arc*Math.min(64,innerWidth*.065);
+  const y=(spot.top+spot.height/2)*(1-u)+(dest.top+dest.height/2)*u-arc*36;
+  travelCat.style.transform='translate3d('+(x-width/2)+'px,'+(y-width/2)+'px,0) scale('+(width/120)+') rotate('+arc*16+'deg)';
+  return;
+ }
  const endX=spot.left+spot.width/2,endY=spot.top+spot.height/2;
  const from=t===1?spot:catButton.getBoundingClientRect();
  const blend=t*(2-t),k=(1-t)**3;
@@ -36,7 +49,7 @@ function fly(){
    : (from.left+from.width/2)*(1-blend)+endX*blend;
  const y=(from.top+from.height/2)*(1-blend)+endY*blend+(innerWidth<=740?60:-52)*arc;
  const spin=-14*Math.sin(Math.PI*t*2);
- travelCat.style.transform='translate3d('+(x-width/2)+'px,'+(y-width/2)+'px,0) scale('+(width/120)+') rotate('+spin+'deg)';
+ travelCat.style.transform='translate3d('+(x-width/2)+'px,'+(y-width/2)+'px,0) scale('+(width/120)+') rotate('+spin+'deg) perspective(520px) rotateY('+(arc*57)+'deg)';
  root.style.setProperty('--bow-opacity',Math.max(0,1-(t-.5)*2));
 }
 document.fonts?.ready.then(request);
@@ -194,8 +207,15 @@ async function initCharms(){
   const dir=index>active?1:-1;
   active=(index+pics.length)%pics.length;
   if(album.open && !quietAlbum() && album.animate){
-   const page=album.querySelector('.print');
-   page.animate([{opacity:.5,transform:'perspective(700px) rotateY('+dir*16+'deg) scale(.97)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
+   const leaf=album.querySelector('.leaf');
+   leaf.querySelector('.turning')?.remove();
+   const old=album.querySelector('.print').cloneNode(false);
+   old.className='turning';old.setAttribute('aria-hidden','true');old.hidden=false;
+   if(!album.querySelector('#sample').hidden)old.classList.add('paper-back');
+   leaf.append(old);
+   old.style.transformOrigin=dir>0?'left':'right';
+   old.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+dir*-54+'deg)',filter:'brightness(.86)',offset:.6},{transform:'rotateY('+dir*-93+'deg)',opacity:0}],
+    {duration:440,easing:'cubic-bezier(.28,.66,.32,1)',fill:'forwards'}).onfinish=()=>old.remove();
   }
   const name=pics[active].parentElement.querySelector('h3').textContent;
   const image=album.querySelector('.print');
@@ -203,11 +223,13 @@ async function initCharms(){
   image.setAttribute('aria-label','Ilustrasi '+name);
   album.querySelector('#caption').textContent=name;
   album.querySelector('small').textContent=(active+1)+' / '+pics.length;
+  album.dispatchEvent(new CustomEvent('albumchange',{detail:active}));
  }
  pics.forEach((b,i)=>b.onclick=()=>{render(i);album.showModal()});
  album.querySelector('.exit').onclick=()=>album.close();
  album.querySelectorAll('.paging button').forEach((b,i)=>b.onclick=()=>render(active+(i?1:-1)));
  album.onkeydown=e=>{
+  if(e.target.closest('.sample-options'))return;
   if(e.key==='ArrowLeft')render(active-1);
   if(e.key==='ArrowRight')render(active+1);
  };

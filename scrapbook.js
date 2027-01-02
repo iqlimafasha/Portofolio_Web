@@ -229,12 +229,32 @@ for(const section of document.querySelectorAll('#beranda,#kontak')){
  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-night']});
 }
 {
+ // Keep a complete phrase in the accessibility tree even while ink is appearing.
+ function typeLine(node,delay=0){
+  if(quiet()||!node.animate||!node.textContent)return;
+  const phrase=node.textContent,visible=document.createElement('span'),spoken=document.createElement('span');
+  spoken.className='sr-line';spoken.textContent=phrase;
+  visible.setAttribute('aria-hidden','true');
+  node.replaceChildren(spoken,visible);
+  phrase.split(/(\s+)/).forEach((word,i)=>{
+   if(!word.trim())return visible.append(word);
+   const wrap=document.createElement('span');wrap.className='ink-word';
+   const index=visible.textContent.length;
+   [...word].forEach((c,j)=>{
+    const mark=document.createElement('span');mark.textContent=c;wrap.append(mark);
+    mark.animate([{opacity:0},{opacity:1}],{duration:60,delay:delay+28*(index+j),fill:'backwards'});
+   });
+   visible.append(wrap);
+  });
+ }
+ typeLine(reply,root.classList.contains('opening')?1650:360);
  const cat=$('#mimi'),face=$('#mimi img'),dock=$('.flight'),guide=$('#guide');
  let here=false,latest=-10000,lastTip=performance.now(),idle;
  const atHome=()=>here&&!root.classList.contains('flying');
  watch(cat,v=>{here=v;if(!v||quiet())idle?.cancel()});
  function say(message){
   clearTimeout(timer);reply.textContent=message;lastTip=performance.now();
+  typeLine(reply);
   timer=setTimeout(()=>reply.textContent='',3850);
  }
  cat.onclick=()=>{
@@ -246,6 +266,7 @@ for(const section of document.querySelectorAll('#beranda,#kontak')){
  };
  dock.addEventListener('click',()=>{
   if(guide.hidden)return;
+  typeLine(guide.querySelector('p'));
   const link=guide.querySelector('a');
   guide.querySelector('b').textContent=link.hash==='#beranda'?'Sampai sini juga!':root.dataset.night?'Belum ngantuk, kan?':'Sini, aku tunjukin!';
  });
@@ -259,12 +280,17 @@ for(const section of document.querySelectorAll('#beranda,#kontak')){
   setTimeout(peek,5500+Math.random()*5500);
   if(quiet()||document.hidden||!face.animate||performance.now()-latest<3000)return;
   const home=atHome();
-  if(!home&&(!root.classList.contains('docked')||!guide.hidden))return;
+  if(!home&&(!root.classList.contains('docked')||root.classList.contains('landing')||!guide.hidden))return;
   const sleepy=root.dataset.night&&Math.random()<.6;
   const frames=sleepy?['none','translateY(4px) scale(1.02,.94)','none']:
    ['none','translateY(-6%) rotate(-6deg)','translateY(-3%) rotate(4deg)','none'];
   idle=(home?face:dock.firstElementChild).animate(frames.map(transform=>({transform})),
    {duration:sleepy?1800:920,easing:'ease-in-out'});
+  if(sleepy){
+   const z=document.createElement('span');z.className='dozing';z.textContent='z Z';z.setAttribute('aria-hidden','true');
+   (home?cat:dock).append(z);
+   idle.onfinish=idle.oncancel=()=>z.remove();
+  }
   if(home&&!reply.textContent&&performance.now()-lastTip>28000&&step<notes.length)say(notes[step++]);
  }
  peek();
